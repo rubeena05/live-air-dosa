@@ -5,12 +5,13 @@ import {
   MapPin,
   Sparkles,
   Zap,
-  Check,
   Mail,
   Phone,
 } from "lucide-react";
 import RevealOnScroll from "./components/RevealOnScroll";
 import FloatingOrderButton from "./components/FloatingOrderButton";
+import OrderTrigger from "./components/OrderTrigger";
+import PricingSection from "./components/PricingSection";
 
 const features = [
   {
@@ -87,12 +88,9 @@ export default function Home() {
           <a href="#pricing" className="transition-colors hover:text-[var(--masala)]">
             Pricing
           </a>
-          <a
-            href="#pricing"
-            className="rounded-full bg-[var(--saffron)] px-5 py-2.5 text-white transition hover:bg-[var(--masala)]"
-          >
+          <OrderTrigger className="rounded-full bg-[var(--saffron)] px-5 py-2.5 text-white transition hover:bg-[var(--masala)]">
             Order Now
-          </a>
+          </OrderTrigger>
         </nav>
       </header>
 
@@ -129,13 +127,10 @@ export default function Home() {
               perfection.
             </p>
             <div className="hero-animate hero-animate-delay-3 mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="#pricing"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--saffron)] to-[var(--masala)] px-7 py-3.5 font-semibold text-white shadow-lg shadow-orange-200/60 transition hover:scale-[1.02] hover:shadow-xl"
-              >
+              <OrderTrigger className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--saffron)] to-[var(--masala)] px-7 py-3.5 font-semibold text-white shadow-lg shadow-orange-200/60 transition hover:scale-[1.02] hover:shadow-xl">
                 <Zap className="h-5 w-5" />
                 Order Your First Dosa
-              </a>
+              </OrderTrigger>
               <a
                 href="#features"
                 className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white px-6 py-3.5 font-semibold text-foreground transition hover:border-[var(--saffron)]"
@@ -222,66 +217,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section id="pricing" className="mx-auto max-w-6xl px-6 py-20">
-        <RevealOnScroll className="text-center">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Simple, spicy pricing
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[var(--muted)]">
-            Pick a plan and let our drones handle the rest. Cancel anytime — no
-            binding sambar contracts.
-          </p>
-        </RevealOnScroll>
-
-        <div className="mt-14 grid gap-8 md:grid-cols-2 md:gap-10">
-          {plans.map((plan, index) => (
-            <RevealOnScroll
-              key={plan.name}
-              delay={index * 150}
-              direction={index === 0 ? "left" : "right"}
-            >
-              <article
-                className={`pricing-card relative h-full rounded-3xl p-8 md:p-10 ${
-                  plan.featured ? "pricing-card-featured" : ""
-                }`}
-              >
-                {plan.featured && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-[var(--saffron)] to-[var(--masala)] px-4 py-1 text-xs font-bold uppercase tracking-wide text-white">
-                    Most Popular
-                  </span>
-                )}
-                <h3 className="text-2xl font-bold">{plan.name}</h3>
-                <p className="mt-2 text-sm text-[var(--muted)]">{plan.description}</p>
-                <div className="mt-6 flex items-baseline gap-1">
-                  <span className="text-4xl font-extrabold text-foreground">
-                    {plan.price}
-                  </span>
-                  <span className="text-[var(--muted)]">{plan.period}</span>
-                </div>
-                <ul className="mt-8 space-y-3">
-                  {plan.features.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-sm">
-                      <Check className="mt-0.5 h-5 w-5 shrink-0 text-[var(--leaf)]" />
-                      <span className="text-[var(--muted)]">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href="#"
-                  className={`mt-8 block w-full rounded-full py-3.5 text-center font-semibold transition ${
-                    plan.featured
-                      ? "bg-gradient-to-r from-[var(--saffron)] to-[var(--masala)] text-white shadow-lg hover:opacity-95"
-                      : "border-2 border-[var(--saffron)] text-[var(--masala)] hover:bg-[var(--cream)]"
-                  }`}
-                >
-                  {plan.cta}
-                </a>
-              </article>
-            </RevealOnScroll>
-          ))}
-        </div>
-      </section>
+      <PricingSection plans={plans} />
 
       {/* Footer */}
       <footer className="mt-8 border-t border-[var(--border)] bg-white/60 backdrop-blur-sm">

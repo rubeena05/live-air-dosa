@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import OrderProvider from "./providers/OrderProvider";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -24,7 +25,7 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} font-[family-name:var(--font-geist-sans)] antialiased`}
       >
-        {children}
+        <OrderProvider>{children}</OrderProvider>
       </body>
     </html>
   );

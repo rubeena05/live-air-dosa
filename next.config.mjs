@@ -1,4 +1,7 @@
-const isGithubPages = process.env.GITHUB_PAGES === "true";
+// Only apply GitHub Pages basePath on production builds (not `next dev`)
+const isGithubPages =
+  process.env.GITHUB_PAGES === "true" &&
+  process.env.NODE_ENV === "production";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
